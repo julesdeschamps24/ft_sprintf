@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/28 02:17:57 by judescha          #+#    #+#             */
-/*   Updated: 2024/10/28 05:45:53 by judescha         ###   ########.fr       */
+/*   Updated: 2025/02/02 19:07:18 by poney53          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,17 +27,71 @@ static int	count_length_of_hex(unsigned int nbr)
 	return (count);
 }
 
-static void	ft_putnbr_hex(unsigned int nbr)
+static void	ft_putnbr_hex(char *str, unsigned int nbr, int i, bool upper)
 {
-	const char	*base = "0123456789abcdef";
+	const char *base;
 
-	if (nbr >= 16)
-		ft_putnbr_hex(nbr / 16);
-	write(1, &base[nbr % 16], 1);
+	if (upper == false)
+		base = "0123456789abcdef";
+	else
+		base = "0123456789ABCDEF";
+
+	while (nbr >= 16)
+	{
+		str[i] = base[nbr % 16];
+		nbr /= 16;
+		i++;
+	}
+	str[i] = base[nbr % 16];
 }
 
-int	ft_printf_x(unsigned int x)
+static void exchange_num(char *str, int i, int j)
 {
-	ft_putnbr_hex(x);
-	return (count_length_of_hex(x));
+	char tmp;
+	int end;
+	int start;
+
+	start = j - i;
+	end = j;
+	while(start < end)
+	{
+		while(start < end - 1)
+		{
+			tmp = str[start + 1];
+			str[start + 1] = str[start];
+			str[start] = tmp;
+			start++;
+		}
+		end--;
+		start = j - i;
+	}
+}
+
+int	ft_printf_x(char *str, unsigned int x, int i)
+{
+	bool upper;
+	int j;
+
+	upper = false;
+	j = count_length_of_hex(x);
+	ft_putnbr_hex(str, x, i, upper);
+	i += j;
+	str[i + 1] = '\0';
+	exchange_num(str, j, i);
+	return (j);
+}
+
+int	ft_printf_upper_x(char *str, unsigned int X, int i)
+{
+	bool upper;
+	int j;
+
+	upper = true;
+	j = count_length_of_hex(X);
+
+	ft_putnbr_hex(str, X, i, upper);
+	i += j;
+	str[i + 1] = '\0';
+	exchange_num(str, j, i);
+	return (j);
 }
