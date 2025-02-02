@@ -6,15 +6,11 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/26 04:14:15 by judescha          #+#    #+#             */
-/*   Updated: 2025/02/02 22:24:37 by poney53          ###   ########.fr       */
+/*   Updated: 2025/02/02 22:48:25 by poney53          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <unistd.h>
+#include "ft_sprintf.h"
 
 static char	*ft_strchr(const char *s, int c)
 {
@@ -30,7 +26,7 @@ static char	*ft_strchr(const char *s, int c)
 	return ((char *)&s[i]);
 }
 
-void int	sprintf_c(char *str, int c, int i)
+static int	sprintf_c(char *str, int c, int i)
 {
 	str[i] = c;
 	str[i + 1] = '\0';
@@ -39,9 +35,9 @@ void int	sprintf_c(char *str, int c, int i)
 
 static int	else_percent(int i, char input)
 {
-	i += write(1, "%", 1);
-	i += write(1, &(input), 1);
-	return (i);
+	i += sprintf_c(str, '%');
+	i += sprint_c(str, input);
+	return (2);
 }
 
 static int	input_type(char *str, const char *input, va_list args, int i)
@@ -49,17 +45,17 @@ static int	input_type(char *str, const char *input, va_list args, int i)
 	if (*input == 'c')
 		i += sprintf_c(str, va_arg(args, int), i);
 	else if (*input == 's')
-		i += ft_printf_s(str, va_arg(args, char *), i);
+		i += sprintf_s(str, va_arg(args, char *), i);
 	else if (*input == 'p')
-		i += ft_printf_p(str, va_arg(args, void *), i);
+		i += sprintf_p(str, va_arg(args, void *), i);
 	else if (*input == 'd' || *input == 'i')
-		i += ft_printf_d_i(str, va_arg(args, int), i);
+		i += sprintf_d_i(str, va_arg(args, int), i);
 	else if (*input == 'u')
-		i += ft_printf_u(str, va_arg(args, unsigned int), i);
+		i += sprintf_u(str, va_arg(args, unsigned int), i);
 	else if (*input == 'x')
-		i += ft_printf_x(str, va_arg(args, unsigned int), i);
+		i += sprintf_x(str, va_arg(args, unsigned int), i);
 	else if (*input == 'X')
-		i += ft_printf_upper_x(str, va_arg(args, unsigned int), i);
+		i += sprintf_upper_x(str, va_arg(args, unsigned int), i);
 	else
 		i += sprintf_c(str, '%', i);
 	str[i + 1] = '\0';
@@ -94,4 +90,3 @@ int	ft_sprintf(char *str, const char *input, ...)
 	va_end(args);
 	return (i);
 }
-//TODO mettre a la norme et rename func enlever comm
