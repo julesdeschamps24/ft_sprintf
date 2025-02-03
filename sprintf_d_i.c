@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/28 01:46:13 by judescha          #+#    #+#             */
-/*   Updated: 2025/02/02 22:49:01 by poney53          ###   ########.fr       */
+/*   Updated: 2025/02/03 11:56:29 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,9 +32,9 @@ static int	size_need(int n)
 	return (i);
 }
 
-static void write_char(char *str, int i, char c)
+static void	write_char(char *str, int i, char c)
 {
-	char tmp;
+	char	tmp;
 
 	tmp = str[i];
 	str[i] = c;
@@ -42,30 +42,30 @@ static void write_char(char *str, int i, char c)
 	str[i] = tmp;
 }
 
-static void conversion(char *str, int d, int i)
+static void	conversion(char *str, int d, int i)
 {
-	const char *base = "0123456789";
+	const char	*base = "0123456789";
 
 	write_char(str, i, base[d % 10]);
 	str[i] = base[d % 10];
-	if(d > 10)
+	if (d > 10)
 	{
 		i++;
-			conversion(str, d / 10, i);
+		conversion(str, d / 10, i);
 	}
 }
 
-static void exchange_num(char *str, int i, int j)
+static void	exchange_num(char *str, int i, int j)
 {
-	char tmp;
-	int end;
-	int start;
+	char	tmp;
+	int		end;
+	int		start;
 
 	start = j - i;
 	end = j;
-	while(start < end)
+	while (start < end)
 	{
-		while( start < end - 1)
+		while (start < end - 1)
 		{
 			tmp = str[start + 1];
 			str[start + 1] = str[start];
@@ -87,7 +87,7 @@ int	sprintf_d_i(char *str, int d, int j)
 		int_min(str, j);
 		return (i);
 	}
-	if(d < 0)
+	if (d < 0)
 	{
 		d *= -1;
 		str[j] = '-';

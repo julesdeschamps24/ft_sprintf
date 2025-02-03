@@ -6,11 +6,11 @@
 /*   By: poney53 <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/02 15:54:13 by poney53           #+#    #+#             */
-/*   Updated: 2025/02/02 16:03:20 by poney53          ###   ########.fr       */
+/*   Updated: 2025/02/03 11:54:43 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
+#include "ft_sprintf.h"
 
 void	int_min(char *s, int i)
 {
@@ -27,7 +27,7 @@ void	int_min(char *s, int i)
 	s[i + 10] = '8';
 }
 
-void r_nil(char *str, int i)
+void	r_nil(char *str, int i)
 {
 	str[i] = '(';
 	str[i + 1] = 'n';

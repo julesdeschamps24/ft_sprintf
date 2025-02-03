@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/26 04:14:15 by judescha          #+#    #+#             */
-/*   Updated: 2025/02/02 22:48:25 by poney53          ###   ########.fr       */
+/*   Updated: 2025/02/03 11:59:30 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,10 +33,10 @@ static int	sprintf_c(char *str, int c, int i)
 	return (1);
 }
 
-static int	else_percent(int i, char input)
+static int	else_percent(char *str, int i, char input)
 {
-	i += sprintf_c(str, '%');
-	i += sprint_c(str, input);
+	i += sprintf_c(str, '%', i);
+	i += sprintf_c(str, input, i);
 	return (2);
 }
 
@@ -81,7 +81,7 @@ int	ft_sprintf(char *str, const char *input, ...)
 			if (ft_strchr("cspdiuxX%", *input))
 				i += input_type(str, input, args, i);
 			else
-				i += else_percent(i, *input);
+				i += else_percent(str, i, *input);
 		}
 		else
 			i += sprintf_c(str, *input, i);

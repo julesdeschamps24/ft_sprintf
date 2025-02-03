@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/28 02:17:57 by judescha          #+#    #+#             */
-/*   Updated: 2025/02/02 22:49:49 by poney53          ###   ########.fr       */
+/*   Updated: 2025/02/03 11:58:28 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,13 +29,12 @@ static int	count_length_of_hex(unsigned int nbr)
 
 static void	ft_putnbr_hex(char *str, unsigned int nbr, int i, bool upper)
 {
-	const char *base;
+	const char	*base;
 
 	if (upper == false)
 		base = "0123456789abcdef";
 	else
 		base = "0123456789ABCDEF";
-
 	while (nbr >= 16)
 	{
 		str[i] = base[nbr % 16];
@@ -45,17 +44,17 @@ static void	ft_putnbr_hex(char *str, unsigned int nbr, int i, bool upper)
 	str[i] = base[nbr % 16];
 }
 
-static void exchange_num(char *str, int i, int j)
+static void	exchange_num(char *str, int i, int j)
 {
-	char tmp;
-	int end;
-	int start;
+	char	tmp;
+	int		end;
+	int		start;
 
 	start = j - i;
 	end = j;
-	while(start < end)
+	while (start < end)
 	{
-		while(start < end - 1)
+		while (start < end - 1)
 		{
 			tmp = str[start + 1];
 			str[start + 1] = str[start];
@@ -69,8 +68,8 @@ static void exchange_num(char *str, int i, int j)
 
 int	sprintf_x(char *str, unsigned int x, int i)
 {
-	bool upper;
-	int j;
+	bool	upper;
+	int		j;
 
 	upper = false;
 	j = count_length_of_hex(x);
@@ -83,12 +82,11 @@ int	sprintf_x(char *str, unsigned int x, int i)
 
 int	sprintf_upper_x(char *str, unsigned int X, int i)
 {
-	bool upper;
-	int j;
+	bool	upper;
+	int		j;
 
 	upper = true;
 	j = count_length_of_hex(X);
-
 	ft_putnbr_hex(str, X, i, upper);
 	i += j;
 	str[i + 1] = '\0';

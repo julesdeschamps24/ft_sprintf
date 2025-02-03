@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/27 02:00:53 by judescha          #+#    #+#             */
-/*   Updated: 2025/02/02 22:49:22 by poney53          ###   ########.fr       */
+/*   Updated: 2025/02/03 11:55:03 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,6 +56,6 @@ int	sprintf_p(char *str, void *p, int i)
 		i += count_length_of_p(address) + 1;
 	}
 	ft_putnbr_hex(str, address, i);
-	str[i + count_length_of_p(adress) + 1] = '\0';
+	str[i + count_length_of_p(address) + 1] = '\0';
 	return (count_length_of_p(address));
 }
