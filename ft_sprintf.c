@@ -6,11 +6,12 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/26 04:14:15 by judescha          #+#    #+#             */
-/*   Updated: 2025/02/03 11:59:30 by judescha         ###   ########.fr       */
+/*   Updated: 2025/02/19 01:20:16 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_sprintf.h"
+#include <stdio.h>
 
 static char	*ft_strchr(const char *s, int c)
 {
@@ -29,7 +30,6 @@ static char	*ft_strchr(const char *s, int c)
 static int	sprintf_c(char *str, int c, int i)
 {
 	str[i] = c;
-	str[i + 1] = '\0';
 	return (1);
 }
 
@@ -42,23 +42,35 @@ static int	else_percent(char *str, int i, char input)
 
 static int	input_type(char *str, const char *input, va_list args, int i)
 {
+	int	j;
+
 	if (*input == 'c')
-		i += sprintf_c(str, va_arg(args, int), i);
+		j = sprintf_c(str, va_arg(args, int), i);
 	else if (*input == 's')
-		i += sprintf_s(str, va_arg(args, char *), i);
+		j = sprintf_s(str, va_arg(args, char *), i);
 	else if (*input == 'p')
-		i += sprintf_p(str, va_arg(args, void *), i);
+		j = sprintf_p(str, va_arg(args, void *), i);
 	else if (*input == 'd' || *input == 'i')
-		i += sprintf_d_i(str, va_arg(args, int), i);
+		j = sprintf_d_i(str, va_arg(args, int), i);
 	else if (*input == 'u')
-		i += sprintf_u(str, va_arg(args, unsigned int), i);
+		j = sprintf_u(str, va_arg(args, unsigned int), i);
 	else if (*input == 'x')
-		i += sprintf_x(str, va_arg(args, unsigned int), i);
+		j = sprintf_x(str, va_arg(args, unsigned int), i);
 	else if (*input == 'X')
-		i += sprintf_upper_x(str, va_arg(args, unsigned int), i);
+		j = sprintf_upper_x(str, va_arg(args, unsigned int), i);
 	else
-		i += sprintf_c(str, '%', i);
-	str[i + 1] = '\0';
+		j = sprintf_c(str, '%', i);
+	return (j);
+}
+
+int	manage_percent(const char *input, char *str, va_list args, int i)
+{
+	if (*input == '\0')
+		return (-1);
+	if (ft_strchr("cspdiuxX%", *input))
+		i += input_type(str, input, args, i);
+	else
+		i += else_percent(str, i, *input);
 	return (i);
 }
 
@@ -76,17 +88,13 @@ int	ft_sprintf(char *str, const char *input, ...)
 		if (*input == '%')
 		{
 			input++;
-			if (*input == '\0')
-				return (-1);
-			if (ft_strchr("cspdiuxX%", *input))
-				i += input_type(str, input, args, i);
-			else
-				i += else_percent(str, i, *input);
+			i = manage_percent(input, str, args, i);
 		}
 		else
 			i += sprintf_c(str, *input, i);
 		input++;
 	}
+	str[i] = '\0';
 	va_end(args);
 	return (i);
 }

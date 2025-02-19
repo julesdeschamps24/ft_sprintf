@@ -6,11 +6,12 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/26 22:52:17 by judescha          #+#    #+#             */
-/*   Updated: 2025/02/12 18:52:55 by judescha         ###   ########.fr       */
+/*   Updated: 2025/02/19 00:41:38 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_sprintf.h"
+#include <stdio.h>
 
 int	sprintf_s(char *str, char *s, int j)
 {
